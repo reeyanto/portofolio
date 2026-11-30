@@ -351,14 +351,51 @@ ul { list-style: none; }
   .menu-toggle { display: flex; }
   .nav-links {
     position: fixed; top: 72px; left: 0; right: 0; bottom: 0;
-    background: var(--bg); flex-direction: column; padding: 24px;
+    background: #fff; flex-direction: column; padding: 24px;
     gap: 16px; transform: translateY(-100%); opacity: 0;
     transition: transform 0.3s ease, opacity 0.3s ease;
-    border-bottom: 1px solid var(--hairline);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
   }
   .nav-links.open { transform: translateY(0); opacity: 1; }
-  .hero-text h1 { font-size: var(--display-size-390); }
+  
+  /* Hero mobile: show text, hide image */
+  .hero { padding: var(--band-top-390) var(--page-margin) var(--band-bottom-390); }
+  .hero-media { display: none; }
+  .hero-text { order: 1; }
+  .hero-actions { order: 2; margin-top: 16px; }
+  .hero-stats { order: 3; grid-template-columns: 1fr; margin-top: 24px; }
+  .hero-text h1 { font-size: 2rem; line-height: 1.2; }
+  .hero-text p { font-size: 1rem; max-width: 100%; }
   .hero-actions .btn { width: 100%; }
+  
+  /* Trust bar mobile */
+  .trust-bar { flex-direction: column; gap: 12px; }
+  
+  /* Features mobile */
+  .features h2 { font-size: 1.5rem; }
+  .features .subtitle { font-size: 0.95rem; }
+  
+  /* Process mobile */
+  .process h2 { font-size: 1.5rem; }
+  .process-steps { grid-template-columns: 1fr; }
+  .step { padding: 20px; }
+  
+  /* Testimonials mobile */
+  .testimonials h2 { font-size: 1.5rem; }
+  
+  /* Pricing mobile */
+  .pricing h2 { font-size: 1.5rem; }
+  .plans-grid { grid-template-columns: 1fr; }
+  
+  /* Closing mobile */
+  .closing h2 { font-size: 1.5rem; }
+  .closing-actions { flex-direction: column; align-items: center; }
+  .closing-actions .btn { width: 80%; }
+  
+  /* Footer mobile */
+  .site-footer { padding: 32px var(--page-margin) 24px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { text-align: center; }
 }
 
 /* Focus states */
@@ -407,6 +444,20 @@ a:focus, .btn:focus, .faq-question:focus {
   color: #606060;
 }
 .closing p { color: rgba(255,255,255,0.85); }
+
+
+<script>
+function toggleMenu() {
+  var navLinks = document.querySelector('.nav-links');
+  navLinks.classList.toggle('open');
+}
+// Close menu when a link is clicked (mobile)
+document.querySelectorAll('.nav-links a').forEach(function(link) {
+  link.addEventListener('click', function() {
+    document.querySelector('.nav-links').classList.remove('open');
+  });
+});
+</script>
 
 </style>
 </head>
