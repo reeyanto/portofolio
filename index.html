@@ -81,6 +81,13 @@ ul { list-style: none; }
 .hero-grid {
   display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
 }
+
+@media (max-width: 768px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
 .hero-text h1 {
   font-size: var(--display-size-1440); font-weight: var(--display-weight);
   color: var(--primary-text); line-height: 1.1; letter-spacing: -0.03em;
